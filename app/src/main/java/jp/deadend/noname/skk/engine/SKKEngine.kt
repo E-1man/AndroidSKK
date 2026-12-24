@@ -422,7 +422,6 @@ class SKKEngine(
      * 送りありの場合，事前に送りがなをmOkuriganaにセットしておく
      */
     internal fun startConversion(dictList: List<SKKDictionaryInterface> = mDictList) {
-        SKKLog.d("startConversion: str=$str okuri=$mOkurigana roman=${mKanjiKey.roman} state=${state.name}") // tengdebug
         if (mKanjiKey.isEmpty()) {
             changeState(kanaState) // ASCIIには戻れない…
             return
@@ -430,6 +429,7 @@ class SKKEngine(
         changeState(SKKChooseState)
 
         val str = mKanjiKey.toString()
+        SKKLog.d("startConversion: str=$str okuri=$mOkurigana roman=${mKanjiKey.roman} state=${state.name}")
         val list = lookup(str, dictList).ifEmpty {
             lookup(str.replace(Regex("\\d+(\\.\\d+)?"), "#"), dictList).ifEmpty {
                 mRegister.start(str)
