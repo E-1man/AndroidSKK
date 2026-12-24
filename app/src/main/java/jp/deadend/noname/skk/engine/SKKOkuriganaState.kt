@@ -10,7 +10,7 @@ object SKKOkuriganaState : SKKState {
     override val isTransient = true
     override val isPreedit = true
     override val prefix = "▽"
-
+    ​SKKOkuriganaState.onEnter: key=${context.mKanjiKey} roman=${context.mKanjiKey.roman} okuri=${context.mOkurigana}
     override fun onEnter(context: SKKEngine, oldState: SKKState) {
         super.onEnter(context, oldState)
         context.mCandidates.reset()
@@ -60,6 +60,7 @@ object SKKOkuriganaState : SKKState {
                         mOkurigana += hiraganaChar
                         if (mOkurigana.first() == 'っ') mKanjiKey.roman =
                             RomajiConverter.getConsonantForVoiced(hiraganaChar.last().toString())
+                        ​SKKOkuriganaState.onEnter: key=${context.mKanjiKey} roman=${context.mKanjiKey.roman} okuri=${context.mOkurigana}
                         startConversion()
                     } else
                         setComposingOkuri(mOkurigana + mRoman)
@@ -75,6 +76,7 @@ object SKKOkuriganaState : SKKState {
                 hiraganaChar.isNotEmpty() -> {
                     mRoman.clear()
                     mOkurigana = hiraganaChar
+                    ​SKKOkuriganaState.onEnter: key=${context.mKanjiKey} roman=${context.mKanjiKey.roman} okuri=${context.mOkurigana}
                     startConversion()
                 }
 
