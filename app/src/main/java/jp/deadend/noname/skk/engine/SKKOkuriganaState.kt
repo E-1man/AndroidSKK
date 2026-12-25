@@ -13,8 +13,7 @@ object SKKOkuriganaState : SKKState {
     override fun onEnter(context: SKKEngine, oldState: SKKState) {
         super.onEnter(context, oldState)
         context.mCandidates.reset()
-        SKKLog.d("Okurigana.onEnter: key=${context.mKanjiKey} roman=${context.mKanjiKey.roman} okuri=${context.mOkurigana}")
-    }
+        }
 
     override fun handleKanaKey(context: SKKEngine) {
         context.apply {
