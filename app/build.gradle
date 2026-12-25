@@ -13,7 +13,7 @@ android {
     defaultConfig {
         applicationId "jp.deadend.noname.skk"
         minSdkVersion 30
-        versionCode 69
+        versionCode 70
         versionName "3.7.20"
 
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
